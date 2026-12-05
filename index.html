@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mémo Pédia">
+<meta name="mp-build" content="1796502493352">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,6 +16,7 @@
 <style>
 html,body{margin:0;min-height:100%;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2737}
 .lk{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+.lk[hidden]{display:none}
 .bx{width:100%;max-width:340px;display:grid;gap:14px;text-align:center}
 h1{font-size:2rem;margin:0}h1 span{color:#2f6bd8}
 p{margin:0;color:#5d6779}
@@ -37,7 +39,8 @@ var E={s:"vR+WJZp18ZMb1zbBgoHjew==",i:"KsWdM7aSOtuh9NNW",c:"Icd3s/IZFWZ41p9LG0Nk
 function u8(t){return Uint8Array.from(atob(t),function(c){return c.charCodeAt(0);});}
 function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,"");}
 function show(){document.getElementById("lk").hidden=false;document.getElementById("cd").focus();}
-async function openWith(k){var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(E.i)},k,u8(E.c));var h=new TextDecoder().decode(pt);var keep=Array.prototype.map.call(document.head.querySelectorAll("link[rel],meta[name]"),function(e){return e.outerHTML;}).filter(function(x){return x.indexOf("viewport")<0;}).join("");var hi=h.search(/<head[^>]*>/i);if(hi>=0){var he=h.indexOf(">",hi)+1;h=h.slice(0,he)+keep+h.slice(he);}document.open();document.write(h);document.close();}
+function ready(){return document.readyState==="loading"?new Promise(function(r){document.addEventListener("DOMContentLoaded",r,{once:true});}):Promise.resolve();}
+async function openWith(k){var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(E.i)},k,u8(E.c));await ready();await new Promise(function(r){setTimeout(r,0);});var h=new TextDecoder().decode(pt);var keep=Array.prototype.map.call(document.head.querySelectorAll("link[rel],meta[name]"),function(e){return e.outerHTML;}).filter(function(x){return x.indexOf("viewport")<0;}).join("");var hi=h.search(/<head[^>]*>/i);if(hi>=0){var he=h.indexOf(">",hi)+1;h=h.slice(0,he)+keep+h.slice(he);}document.open();document.write(h);document.close();}
 async function tryCode(){
   var v=norm(document.getElementById("cd").value),er=document.getElementById("er"); if(!v) return; er.textContent="Vérification…";
   try{
